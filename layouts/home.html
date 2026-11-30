@@ -34,12 +34,22 @@
 </section>
 {{- end }}
 
-{{- with .Site.Taxonomies.campaigns.Alphabetical }}
+{{- $campaigns := slice }}
+{{- range .Site.Taxonomies.campaigns.Alphabetical }}
+    {{- $updated := .Page.Lastmod }}
+    {{- range first 1 .Pages.ByLastmod.Reverse }}
+        {{- if gt .Lastmod $updated }}
+            {{- $updated = .Lastmod }}
+        {{- end }}
+    {{- end }}
+    {{- $campaigns = $campaigns | append (dict "page" .Page "updated" $updated) }}
+{{- end }}
+{{- with sort $campaigns "updated" "desc" }}
 <section class="home-section">
     <h2>Campaigns</h2>
     <div class="cards">
         {{- range . }}
-        {{ partial "components/campaign-card.html" .Page }}
+        {{ partial "components/campaign-card.html" .page }}
         {{- end }}
     </div>
 </section>
