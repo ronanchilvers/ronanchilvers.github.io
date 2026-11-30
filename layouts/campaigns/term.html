@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{- /* Split campaign entries into the ordered reading sequence and reference material. */ -}}
 {{- $ordered := partial "components/campaign-reading-order.html" . }}
-{{- $reference := complement $ordered .Pages }}
+{{- $reference := sort (complement $ordered .Pages) "PublishDate" "desc" }}
 <section class="categories">
     <section class="category">
         <h1 class="category-title">{{ .Title }}</h1>
