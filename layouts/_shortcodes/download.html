@@ -1,0 +1,17 @@
+{{- /* Float a bundled download beside the enclosed introduction. */ -}}
+{{- $name := .Get "file" -}}
+{{- with .Page.Resources.Get $name }}
+<div class="post-download-block">
+    <a class="post-download" href="{{ .RelPermalink }}" download>
+        <svg class="post-download-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M13 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9z"></path>
+            <path d="M13 3v6h6M12 11v7m-3-3 3 3 3-3"></path>
+        </svg>
+        <span>{{ $.Get "label" }}</span>
+        <small>{{ $.Get "details" }}</small>
+    </a>
+    {{ $.Inner | $.Page.RenderString (dict "display" "block") }}
+</div>
+{{- else -}}
+    {{- errorf "Download resource %q not found at %s" $name .Position -}}
+{{- end -}}

@@ -119,6 +119,51 @@
         }
     }
 }
+.post-download-block {
+    display: flow-root;
+}
+.post-download {
+    float: right;
+    box-sizing: border-box;
+    width: 7.5rem;
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    margin: 0 0 1rem 1.25rem;
+    padding: 0.5rem;
+    background-color: var(--background-color-pale);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+
+    small {
+        color: var(--font-muted-color);
+        font-size: 0.8rem;
+    }
+    &:hover,
+    &:focus-visible {
+        background-color: var(--background-color-dark);
+    }
+    &:focus-visible {
+        outline: 1px solid var(--menu-background-hover-color);
+        outline-offset: 2px;
+    }
+}
+.post-download-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+}
 @media (max-width: 900px) {
     .post {
         .post-header {
@@ -131,6 +176,12 @@
     }
 }
 @media (max-width: 600px) {
+    .post-download {
+        float: none;
+        width: 100%;
+        aspect-ratio: auto;
+        margin-left: 0;
+    }
     .post {
         .post-meta {
             flex-direction: column;
