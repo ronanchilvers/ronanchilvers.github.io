@@ -5,6 +5,8 @@ title: Victorian Street Urchins
 summary: A Year Zero Engine hack for street urchin adventures in victorian London.
 tags:
   - year-zero-engine
+  - rule-hacks
+  - urban-adventures
 categories:
   - Streetwise
   - Rules and Tools

@@ -10,7 +10,7 @@ description: "Ironsworn and its sci-fi siblings Starforged
   chaos into your adventures."
 tags:
   - random-tables
-  - rule-hacks
+  - combat
 categories:
   - Rules and Tools
 ---

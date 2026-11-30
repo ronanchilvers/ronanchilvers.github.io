@@ -8,6 +8,8 @@ slug: house-rules
 tags:
   - ose
   - mythic
+  - rule-hacks
+  - solo-oracles
 categories:
   - Rules and Tools
 campaigns:

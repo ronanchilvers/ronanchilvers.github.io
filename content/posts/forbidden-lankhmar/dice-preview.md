@@ -4,8 +4,6 @@ draft: true
 title: Forbidden Lankhmar Dice Preview
 summary: A preview of the dice shortcode for Forbidden Lands dice pools.
 slug: forbidden-lankhmar-dice-preview
-tags:
-  - testing
 categories: []
 ---
 Three base dice, two skill dice and a gear die:

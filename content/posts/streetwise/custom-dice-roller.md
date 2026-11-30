@@ -4,7 +4,6 @@ title: Streetwise Web Apps
 draft: false
 tags:
   - year-zero-engine
-  - systems
 categories:
   - Streetwise
   - Rules and Tools

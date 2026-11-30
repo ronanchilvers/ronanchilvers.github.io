@@ -211,10 +211,10 @@ content:
     type: file
     path: "content/categories/the-library-between-worlds/_index.md"
     fields: *term_fields
-  - name: tag-encounters
-    label: "Tag: Encounters"
+  - name: tag-combat
+    label: "Tag: Combat"
     type: file
-    path: "content/tags/encounters/_index.md"
+    path: "content/tags/combat/_index.md"
     fields: *term_fields
   - name: tag-mythic
     label: "Tag: Mythic"
@@ -236,15 +236,20 @@ content:
     type: file
     path: "content/tags/rule-hacks/_index.md"
     fields: *term_fields
+  - name: tag-solo-oracles
+    label: "Tag: Solo Oracles"
+    type: file
+    path: "content/tags/solo-oracles/_index.md"
+    fields: *term_fields
   - name: tag-swade
     label: "Tag: Savage Worlds Adventure Edition"
     type: file
     path: "content/tags/swade/_index.md"
     fields: *term_fields
-  - name: tag-systems
-    label: "Tag: Game Systems"
+  - name: tag-urban-adventures
+    label: "Tag: Urban Adventures"
     type: file
-    path: "content/tags/systems/_index.md"
+    path: "content/tags/urban-adventures/_index.md"
     fields: *term_fields
   - name: tag-wretched-and-alone
     label: "Tag: Wretched and Alone"

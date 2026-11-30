@@ -7,7 +7,6 @@ slug: encounter-tables
 tags:
   - ose
   - random-tables
-  - encounters
 categories:
   - Rules and Tools
 campaigns:
