@@ -19,9 +19,11 @@ Use these rules when your character tries something risky. When you need to find
 
 ## Make a character
 
+{{< download file="solo-rpg-character-sheet.pdf" label="Character sheet" details="PDF" >}}
 - **Attributes:** Assign 4, 3, 3 and 2 to **Body, Agility, Wits** and **Presence** in any order.
 - **Skills:** Put one at rank 3, two at rank 2 and three at rank 1. The rest start at 0. The skills are **Fight, Shoot, Move, Sneak, Notice, Influence, Know, Fix** and **Survive**. Pair a skill with the attribute that fits your approach.
 - **Advancement:** Earn 1 experience point per session and 1 per major objective. Buying the next skill rank costs twice that rank, up to rank 5.
+{{< /download >}}
 
 ### Personality
 
