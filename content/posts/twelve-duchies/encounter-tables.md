@@ -7,6 +7,7 @@ slug: encounter-tables
 tags:
   - ose
   - random-tables
+  - urban-adventures
 categories:
   - Rules and Tools
 campaigns:

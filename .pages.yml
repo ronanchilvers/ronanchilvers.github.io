@@ -216,6 +216,11 @@ content:
     type: file
     path: "content/tags/combat/_index.md"
     fields: *term_fields
+  - name: tag-forbidden-lands
+    label: "Tag: Forbidden Lands"
+    type: file
+    path: "content/tags/forbidden-lands/_index.md"
+    fields: *term_fields
   - name: tag-mythic
     label: "Tag: Mythic"
     type: file

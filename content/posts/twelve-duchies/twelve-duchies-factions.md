@@ -9,6 +9,7 @@ description: "Lore is important in a D&D setting. It helps set the scene, gives 
 slug: twelve-duchies-factions
 tags:
   - ose
+  - urban-adventures
 categories:
   - Worldbuilding
 campaigns:
