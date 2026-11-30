@@ -60,8 +60,7 @@
 {{ range first 8 $posts }}
         {{- $dateMachine := .Date | time.Format "2006-01-02T15:04:05-07:00" }}
         {{- $dateHuman := .Date | time.Format ":date_long" }}
-        {{- $term := partial "components/post-category.html" . }}
-        {{- with .GetTerms "campaigns" }}{{ $term = index . 0 }}{{ end }}
+        {{- $term := partial "components/post-term.html" . }}
         <li class="post-list-item">
             <h3>
 										 {{- with $term }}

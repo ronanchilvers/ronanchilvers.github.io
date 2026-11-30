@@ -1,4 +1,4 @@
-{{- /* Return the category to display for a post, preferring the broad browsing categories. */ -}}
+{{- /* Return the campaign to display, or fall back to a browsing category. */ -}}
 {{- $broad := slice "actual-plays" "rules-and-tools" "worldbuilding" }}
 {{- $category := false }}
 {{- range .GetTerms "categories" }}
@@ -11,4 +11,8 @@
         {{- $category = index . 0 }}
     {{- end }}
 {{- end }}
-{{- return $category }}
+{{- $term := $category }}
+{{- with .GetTerms "campaigns" }}
+    {{- $term = index . 0 }}
+{{- end }}
+{{- return $term }}

@@ -6,8 +6,7 @@
   {{- $features = .features | default dict }}
 {{- end }}
 
-{{- $term := partial "components/post-category.html" $post }}
-{{- with $post.GetTerms "campaigns" }}{{ $term = index . 0 }}{{ end }}
+{{- $term := partial "components/post-term.html" $post }}
 {{- $imagePath := partial "components/post-image.html" (dict "page" $post "kind" "thumbnail") }}
 {{- $webp := false }}
 {{- if $imagePath }}
