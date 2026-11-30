@@ -36,6 +36,9 @@
 
 {{- $campaigns := slice }}
 {{- range .Site.Taxonomies.campaigns.Alphabetical }}
+    {{- if eq .Page.Params.show_on_homepage false }}
+        {{- continue }}
+    {{- end }}
     {{- $updated := .Page.Lastmod }}
     {{- range first 1 .Pages.ByLastmod.Reverse }}
         {{- if gt .Lastmod $updated }}
