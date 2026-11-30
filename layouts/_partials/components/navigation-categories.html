@@ -1,0 +1,10 @@
+{{- /* Keep the original navigation groups for posts given a new browsing category. */ -}}
+{{- $categories := .Params.categories | default slice }}
+{{- if .Params.campaigns }}
+    {{- $categories = slice }}
+{{- else if in $categories "Streetwise" }}
+    {{- $categories = complement (slice "Rules and Tools") $categories }}
+{{- else if in $categories "The Library Between Worlds" }}
+    {{- $categories = complement (slice "Worldbuilding") $categories }}
+{{- end }}
+{{- return $categories }}

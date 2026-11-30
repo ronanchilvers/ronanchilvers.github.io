@@ -1,22 +1,15 @@
 {{ define "main" }}
 {{- /* Split campaign entries into the ordered reading sequence and reference material. */ -}}
-{{- $ordered := slice }}
-{{- $reference := slice }}
-{{- range .Pages }}
-    {{- if isset .Params "campaign_order" }}
-        {{- $ordered = $ordered | append . }}
-    {{- else }}
-        {{- $reference = $reference | append . }}
-    {{- end }}
-{{- end }}
-{{- $ordered = sort $ordered "Params.campaign_order" "asc" }}
+{{- $ordered := partial "components/campaign-reading-order.html" . }}
+{{- $reference := complement $ordered .Pages }}
 <section class="categories">
     <section class="category">
         <h1 class="category-title">{{ .Title }}</h1>
         {{ .Content }}
         {{- with $ordered }}
-        {{- with index $ordered 0 }}
-        <p><strong>Start here:</strong> <a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
+        {{- with first 1 (where $ordered "Draft" false) }}
+        {{- $start := index . 0 }}
+        <p><strong>Start here:</strong> <a href="{{ $start.RelPermalink }}">{{ $start.Title }}</a></p>
         {{- end }}
         <h2>Read in order</h2>
         <div class="cards">

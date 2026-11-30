@@ -33,18 +33,18 @@ class SearchMetadataTest(unittest.TestCase):
                 "seo_image": "/images/twelve-duchies/logo.png",
                 "seo_image_alt": 'A map & "lantern"',
                 "lastmod": "2025-03-05T13:00:00+00:00",
-                "categories": ["Twelve Duchies"],
+                "campaigns": ["twelve-duchies"],
             },
             "summary": {
                 "title": "Summary fallback",
                 "summary": "Explore **tables** and [dice](https://example.com/) & adventures.",
-                "categories": ["Twelve Duchies"],
+                "campaigns": ["twelve-duchies"],
             },
             "minimal": {"title": "Minimal article"},
             "legacy": {
                 "title": "Legacy images",
                 "images": {"banner": "house-rules-banner.png", "thumbnail": "house-rules-thumbnail.png"},
-                "categories": ["Twelve Duchies"],
+                "campaigns": ["twelve-duchies"],
             },
             "noindex": {"title": "Private search listing", "noindex": True},
             "duplicate": {"title": "Summary fallback"},
@@ -63,7 +63,7 @@ class SearchMetadataTest(unittest.TestCase):
         for environment in ("production", "development"):
             command = ["hugo", "--environment", environment, "--contentDir", str(content),
                        "--destination", str(cls.root / environment), "--cacheDir", str(cls.root / "cache"),
-                       "--noBuildLock", "--minify", "--clock", "2026-10-01T12:00:00+01:00"]
+                       "--noBuildLock", "--minify", "--clock", "2026-11-30T12:00:00+00:00"]
             result = subprocess.run(command, cwd=cls.repo, capture_output=True, text=True)
             if result.returncode:
                 cls.workspace.cleanup()
@@ -126,7 +126,7 @@ class SearchMetadataTest(unittest.TestCase):
         """Continue resolving existing banner and thumbnail filename overrides."""
         page = self.page("legacy")
         self.assertEqual(page.meta["og:image"], ["https://artifakt.co.uk/images/twelve-duchies/house-rules-banner.png"])
-        archive = (self.root / "production" / "categories" / "twelve-duchies" / "index.html").read_text()
+        archive = (self.root / "production" / "campaigns" / "twelve-duchies" / "index.html").read_text()
         self.assertIn("/images/twelve-duchies/house-rules-thumbnail.png", archive)
 
     def test_noindex_exclusion_and_preserved_archives(self):
@@ -137,10 +137,21 @@ class SearchMetadataTest(unittest.TestCase):
         url = page.meta["og:url"][0]
         sitemap = (self.root / "production" / "sitemap.xml").read_text()
         self.assertNotIn(url, sitemap)
-        self.assertIn("https://artifakt.co.uk/categories/twelve-duchies/", sitemap)
+        self.assertIn("https://artifakt.co.uk/campaigns/twelve-duchies/", sitemap)
+        self.assertNotIn("https://artifakt.co.uk/categories/twelve-duchies/", sitemap)
+        self.assertIn("https://artifakt.co.uk/categories/streetwise/", sitemap)
         self.assertIn("https://artifakt.co.uk/tags/ose/", sitemap)
         self.assertNotIn("/posts/index.xml", sitemap)
         self.assertTrue((self.root / "production" / "posts" / "index.xml").is_file())
+
+    def test_build_check_rejects_alias_targeting_another_alias(self):
+        """Reject redirects that agree with their canonical but lead to a redirect."""
+        output = self.root / "alias-chain"
+        shutil.copytree(self.root / "production", output)
+        file = output / "2026" / "01" / "s01e00" / "index.html"
+        file.write_text(file.read_text().replace("/campaigns/twelve-duchies/e00/", "/2026/01/s01e01/"))
+        errors, _, _ = validate(output, "production")
+        self.assertTrue(any("redirect target is not a generated page" in error for error in errors))
 
     def test_build_check_rejects_invalid_metadata(self):
         """Prove the deployment gate fails when a generated description disappears."""

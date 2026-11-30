@@ -8,13 +8,7 @@
 
   {{- /* Navigate the campaign's ordered reading sequence. */ -}}
   {{- if isset .Params "campaign_order" }}
-    {{- $ordered := slice }}
-    {{- range (index $campaignTerms 0).Pages }}
-      {{- if isset .Params "campaign_order" }}
-        {{- $ordered = $ordered | append . }}
-      {{- end }}
-    {{- end }}
-    {{- $ordered = sort $ordered "Params.campaign_order" "asc" }}
+    {{- $ordered := partial "components/campaign-reading-order.html" (index $campaignTerms 0) }}
     {{- range $index, $page := $ordered }}
       {{- if eq $page.RelPermalink $.RelPermalink }}
         {{- /* Previous is the earlier entry, next is the later entry. */ -}}
@@ -30,8 +24,7 @@
 
 {{- else if .Params.categories }}
   {{- $currentPage := . }}
-  {{- $currentDate := .Date }}
-  {{- $currentCategories := .Params.categories }}
+  {{- $currentCategories := partial "components/navigation-categories.html" . }}
 
   {{- /* Get all pages in the same section */ -}}
   {{- $pages := where .Site.RegularPages "Section" .Section }}
@@ -40,15 +33,8 @@
   {{- $categoryPages := slice }}
   {{- range $pages }}
     {{- $pageInLoop := . }}
-    {{- if .Params.categories }}
-      {{- $pageCategories := .Params.categories }}
-      {{- range $currentCategories }}
-        {{- $currentCat := . }}
-        {{- if in $pageCategories $currentCat }}
-          {{- $categoryPages = $categoryPages | append $pageInLoop }}
-          {{- break }}
-        {{- end }}
-      {{- end }}
+    {{- if intersect $currentCategories (partial "components/navigation-categories.html" .) }}
+      {{- $categoryPages = $categoryPages | append $pageInLoop }}
     {{- end }}
   {{- end }}
 

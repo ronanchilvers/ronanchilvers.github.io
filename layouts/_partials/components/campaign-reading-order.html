@@ -1,0 +1,8 @@
+{{- /* Return ordered campaign entries, including entries whose order is zero. */ -}}
+{{- $ordered := slice }}
+{{- range .Pages }}
+    {{- if isset .Params "campaign_order" }}
+        {{- $ordered = $ordered | append . }}
+    {{- end }}
+{{- end }}
+{{- return (sort $ordered "Params.campaign_order" "asc") }}

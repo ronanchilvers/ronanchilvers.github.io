@@ -24,6 +24,7 @@ class Page(HTMLParser):
         super().__init__()
         self.meta = defaultdict(list)
         self.canonicals = []
+        self.refresh = []
         self.headings = []
         self.images = []
         self.schemas = []
@@ -35,6 +36,8 @@ class Page(HTMLParser):
         """Record relevant elements and begin capturing titles or JSON-LD."""
         attrs = dict(attrs)
         if tag == "meta":
+            if (attrs.get("http-equiv") or "").lower() == "refresh":
+                self.refresh.append(attrs.get("content") or "")
             self.meta[attrs.get("name", attrs.get("property", ""))].append(
                 attrs.get("content", "")
             )
@@ -76,6 +79,7 @@ def validate(root, environment):
     errors = []
     warnings = []
     pages = {}
+    aliases = {}
     titles = {}
     images = 0
     for file in sorted(root.rglob("*.html")):
@@ -84,6 +88,9 @@ def validate(root, environment):
         page = Page()
         page.feed(file.read_text(encoding="utf-8"))
         label = str(file.relative_to(root))
+        if page.refresh:
+            aliases[label] = page
+            continue
 
         def require(condition, message):
             """Associate a failed page check with its generated filename."""
@@ -171,6 +178,16 @@ def validate(root, environment):
                 require(False, f"invalid structured data: {error}")
 
     home = next((url for url in pages if urlsplit(url).path == "/"), "")
+    for label, entry in aliases.items():
+        refresh = re.fullmatch(r'\s*0\s*;\s*url\s*=\s*(\S+)\s*', entry.refresh[0], re.I)
+        if len(entry.refresh) != 1 or not refresh:
+            errors.append(f"{label}: expected one immediate refresh redirect")
+            continue
+        target = refresh.group(1)
+        if entry.canonicals != [target]:
+            errors.append(f"{label}: redirect target disagrees with canonical")
+        if target not in pages or urlsplit(target).netloc != urlsplit(home).netloc:
+            errors.append(f"{label}: redirect target is not a generated page: {target}")
     for url in pages:
         if urlsplit(url).netloc != urlsplit(home).netloc:
             errors.append(f"{url}: page URL host disagrees with homepage")
