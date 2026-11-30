@@ -49,17 +49,18 @@
 {{ range first 8 $posts }}
         {{- $dateMachine := .Date | time.Format "2006-01-02T15:04:05-07:00" }}
         {{- $dateHuman := .Date | time.Format ":date_long" }}
-        {{- $category := partial "components/post-category.html" . }}
+        {{- $term := partial "components/post-category.html" . }}
+        {{- with .GetTerms "campaigns" }}{{ $term = index . 0 }}{{ end }}
         <li class="post-list-item">
             <h3>
-										 {{- with $category }}
+										 {{- with $term }}
               <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a> /
               {{- end }}
 									   <a href="{{ .RelPermalink }}">{{ .Title }}</a>
 									 </h3>
             <div class="post-list-meta">
                 <time datetime="{{ $dateMachine }}">{{ $dateHuman }}</time>
-                {{/*- with $category }}
+                {{/*- with $term }}
                 in <span><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></span>
                 {{- end */}}
                 {{- with .GetTerms "tags" }}

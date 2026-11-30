@@ -6,7 +6,8 @@
   {{- $features = .features | default dict }}
 {{- end }}
 
-{{- $category := partial "components/post-category.html" $post }}
+{{- $term := partial "components/post-category.html" $post }}
+{{- with $post.GetTerms "campaigns" }}{{ $term = index . 0 }}{{ end }}
 {{- $imagePath := partial "components/post-image.html" (dict "page" $post "kind" "thumbnail") }}
 {{- $webp := false }}
 {{- if $imagePath }}
@@ -36,7 +37,7 @@
             {{- end -}}
         </div>
         <div class="card-meta">
-            {{- with $category }}
+            {{- with $term }}
             <a href="{{ .RelPermalink }}" class="card-meta-item">{{ .LinkTitle }}</a>
             {{- end }}
             <time class="card-meta-item" datetime="{{ $dateMachine }}">{{ $dateHuman }}</time>
