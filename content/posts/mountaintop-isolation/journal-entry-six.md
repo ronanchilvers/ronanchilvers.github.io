@@ -10,4 +10,5 @@ categories:
   - Actual Plays
 campaigns:
   - mountaintop-isolation
+campaign_order: 6
 ---

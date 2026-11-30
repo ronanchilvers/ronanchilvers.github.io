@@ -11,6 +11,7 @@ categories:
   - Actual Plays
 campaigns:
   - mountaintop-isolation
+campaign_order: 1
 ---
 > [!roll] Mechanics
 > Journal entry one starting the game narrative.

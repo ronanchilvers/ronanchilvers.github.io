@@ -11,6 +11,7 @@ categories:
   - Actual Plays
 campaigns:
   - mountaintop-isolation
+campaign_order: 3
 ---
 > [!roll] Mechanics
 > D6 result: 5
