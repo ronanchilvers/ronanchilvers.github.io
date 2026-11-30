@@ -36,7 +36,7 @@
 
 {{- $campaigns := slice }}
 {{- range .Site.Taxonomies.campaigns.Alphabetical }}
-    {{- if eq .Page.Params.show_on_homepage false }}
+    {{- if ne .Page.Params.show_on_homepage true }}
         {{- continue }}
     {{- end }}
     {{- $updated := .Page.Lastmod }}
