@@ -37,11 +37,11 @@
 {{- with .Site.Taxonomies.campaigns.Alphabetical }}
 <section class="home-section">
     <h2>Campaigns</h2>
-    <ul>
+    <div class="cards">
         {{- range . }}
-        <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a></li>
+        {{ partial "components/campaign-card.html" .Page }}
         {{- end }}
-    </ul>
+    </div>
 </section>
 {{- end }}
 
