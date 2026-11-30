@@ -1,0 +1,14 @@
+{{- /* Return the category to display for a post, preferring the broad browsing categories. */ -}}
+{{- $broad := slice "actual-plays" "rules-and-tools" "worldbuilding" }}
+{{- $category := false }}
+{{- range .GetTerms "categories" }}
+    {{- if and (not $category) (in $broad (.Data.Term | urlize)) }}
+        {{- $category = . }}
+    {{- end }}
+{{- end }}
+{{- if not $category }}
+    {{- with .GetTerms "categories" }}
+        {{- $category = index . 0 }}
+    {{- end }}
+{{- end }}
+{{- return $category }}

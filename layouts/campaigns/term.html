@@ -1,0 +1,38 @@
+{{ define "main" }}
+{{- /* Split campaign entries into the ordered reading sequence and reference material. */ -}}
+{{- $ordered := slice }}
+{{- $reference := slice }}
+{{- range .Pages }}
+    {{- if isset .Params "campaign_order" }}
+        {{- $ordered = $ordered | append . }}
+    {{- else }}
+        {{- $reference = $reference | append . }}
+    {{- end }}
+{{- end }}
+{{- $ordered = sort $ordered "Params.campaign_order" "asc" }}
+<section class="categories">
+    <section class="category">
+        <h1 class="category-title">{{ .Title }}</h1>
+        {{ .Content }}
+        {{- with $ordered }}
+        {{- with index $ordered 0 }}
+        <p><strong>Start here:</strong> <a href="{{ .RelPermalink }}">{{ .Title }}</a></p>
+        {{- end }}
+        <h2>Read in order</h2>
+        <div class="cards">
+        {{- range $ordered }}
+            {{ partial "components/post-card.html" . }}
+        {{- end }}
+        </div>
+        {{- end }}
+        {{- with $reference }}
+        <h2>Lore and reference</h2>
+        <div class="cards">
+        {{- range . }}
+            {{ partial "components/post-card.html" . }}
+        {{- end }}
+        </div>
+        {{- end }}
+    </section>
+</section>
+{{ end }}

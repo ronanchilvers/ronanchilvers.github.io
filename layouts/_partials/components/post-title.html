@@ -1,6 +1,5 @@
 {{- $post := . }}
-{{- $category := false }}
-{{- with $post.GetTerms "categories" }}{{ $category = index . 0 }}{{ end }}
+{{- $category := partial "components/post-category.html" $post }}
 {{- $imagePath := partial "components/post-image.html" (dict "page" $post "kind" "banner") }}
 {{- $dateMachine := $post.Date | time.Format "2006-01-02T15:04:05-07:00" }}
 {{- $dateHuman := $post.Date | time.Format ":date_long" }}

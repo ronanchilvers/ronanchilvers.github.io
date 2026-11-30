@@ -6,6 +6,9 @@ main:
   # - name: Twelve Duchies
   #   pageRef: "/categories/twelve-duchies/"
   #   weight: 1
+  - name: Campaigns
+    pageRef: "/campaigns/"
+    weight: 1
   - name: Categories
     pageRef: "/categories/"
     weight: 2

@@ -1,0 +1,15 @@
+{{ define "main" }}
+{{ partial "components/title.html" . }}
+<section class="categories">
+    {{ .Content }}
+
+    {{- range .Site.Taxonomies.campaigns.Alphabetical }}
+    <section class="category">
+        <h2 class="category-title"><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a></h2>
+        {{- with .Page.Description }}
+        <p>{{ . }}</p>
+        {{- end }}
+    </section>
+    {{- end }}
+</section>
+{{ end }}

@@ -1,8 +1,34 @@
-{{- /* Find next/previous in same category */ -}}
-{{- $categoryNext := "" }}
-{{- $categoryPrev := "" }}
+{{- /* Previous and next links: campaign reading order for ordered entries, category/date navigation for posts outside campaigns. */ -}}
+{{- $prev := false }}
+{{- $next := false }}
 
-{{- if .Params.categories }}
+{{- $campaignTerms := .GetTerms "campaigns" }}
+
+{{- if $campaignTerms }}
+
+  {{- /* Navigate the campaign's ordered reading sequence. */ -}}
+  {{- if isset .Params "campaign_order" }}
+    {{- $ordered := slice }}
+    {{- range (index $campaignTerms 0).Pages }}
+      {{- if isset .Params "campaign_order" }}
+        {{- $ordered = $ordered | append . }}
+      {{- end }}
+    {{- end }}
+    {{- $ordered = sort $ordered "Params.campaign_order" "asc" }}
+    {{- range $index, $page := $ordered }}
+      {{- if eq $page.RelPermalink $.RelPermalink }}
+        {{- /* Previous is the earlier entry, next is the later entry. */ -}}
+        {{- if gt $index 0 }}
+          {{- $prev = index $ordered (sub $index 1) }}
+        {{- end }}
+        {{- if lt (add $index 1) (len $ordered) }}
+          {{- $next = index $ordered (add $index 1) }}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+
+{{- else if .Params.categories }}
   {{- $currentPage := . }}
   {{- $currentDate := .Date }}
   {{- $currentCategories := .Params.categories }}
@@ -32,25 +58,25 @@
     {{- if eq $page.RelPermalink $currentPage.RelPermalink }}
       {{- /* Previous post (older) is next in the list */ -}}
       {{- if lt (add $index 1) (len $sortedPages) }}
-        {{- $categoryPrev = index $sortedPages (add $index 1) }}
+        {{- $prev = index $sortedPages (add $index 1) }}
       {{- end }}
       {{- /* Next post (newer) is previous in the list */ -}}
       {{- if gt $index 0 }}
-        {{- $categoryNext = index $sortedPages (sub $index 1) }}
+        {{- $next = index $sortedPages (sub $index 1) }}
       {{- end }}
     {{- end }}
   {{- end }}
 {{- end }}
 
-{{- if (or $categoryPrev $categoryNext) }}
+{{- if (or $prev $next) }}
 <section class="np">
     <div class="np__button np__button--previous">
-        {{- with $categoryPrev }}
+        {{- with $prev }}
         &laquo; <a href="{{ .RelPermalink }}" title="{{ .Title }} - {{ .Summary }}">{{ .Title }}</a>
         {{- end }}
     </div>
     <div class="np__button np__button--next">
-        {{- with $categoryNext }}
+        {{- with $next }}
         <a href="{{ .RelPermalink }}" title="{{ .Title }} - {{ .Summary }}">{{ .Title }}</a> &raquo;
         {{- end }}
     </div>
