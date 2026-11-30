@@ -60,15 +60,18 @@ Hi! I'm Ronan and I've been playing role playing games, mainly D&D and derivitiv
     I start work on my <a href="/2025/11/victorian-street-urchins/">Victorian street urchin game</a>, working title "Streetwise".
   {{< /event >}}
   {{< event label="2026" >}}
-    My fabulous players bought me the core box set of <a href="https://www.daggerheart.com/">Daggerheart</a> for Christmas and my son and I start playing adventures and love the new system!
+    My fabulous players bought me the core box set of <a href="https://www.daggerheart.com/">Daggerheart</a> for Christmas and my son and I start playing adventures and thoroughly enjoy the new system!
   {{< /event >}}
   {{< event >}}
     Streetwise sees its first playtest with two of my most dedicated players. The streets of 1890s London begin to emerge from the smog.
   {{< /event >}}
   {{< event >}}
-    I start an Ironsworn cooperative game with a friend who has been adventuring solo with <a href="https://castlegrief.itch.io/kal-arath">Castle Grief's Kal-Arath</a>. A fabulously grim adventure ensues.
+    I start an Ironsworn cooperative game with a friend who has been adventuring solo with <a target="_blank" href="https://castlegrief.itch.io/kal-arath">Castle Grief's Kal-Arath</a>. A fabulously grim adventure ensues.
   {{< /event >}}
   {{< event >}}
-    "After The End", my post-apocalyptic Savage Worlds campaign kicks off with two groups, twelve players and a lot of excitement!
+    "After The End", my post-apocalyptic <a target="_blank" href="https://peginc.com/savage-settings/savage-worlds/">Savage Worlds</a> campaign kicks off with two groups, twelve players and a lot of excitement!
+  {{< /event >}}
+  {{< event >}}
+    A cooperative game of <a target="_blank" href="https://freeleaguepublishing.com/games/the-one-ring/">The One Ring</a> with my Ironsworn friend, ends in disaster as our party is eaten by a spider-like horror in Mount Gram.
   {{< /event >}}
 {{< /timeline >}}
