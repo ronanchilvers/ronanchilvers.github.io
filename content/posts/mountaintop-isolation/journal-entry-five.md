@@ -6,7 +6,6 @@ description: "I’m really hungry. Just been rooting about in the cupboards and 
 draft: false
 tags:
   - wretched-and-alone
-  - actual-play
 categories:
   - Actual Plays
 campaigns:

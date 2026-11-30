@@ -6,7 +6,6 @@ description: "Wow! This place is amazing! It took a while to get here - snow on 
 draft: false
 tags:
   - wretched-and-alone
-  - actual-play
 categories:
   - Actual Plays
 campaigns:

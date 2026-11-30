@@ -6,7 +6,6 @@ description: "It’s 6:23am and I’m freezing."
 draft: false
 tags:
   - wretched-and-alone
-  - actual-play
 categories:
   - Actual Plays
 campaigns:

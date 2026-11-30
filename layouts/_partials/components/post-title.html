@@ -28,12 +28,12 @@
         {{- with $category }}
         <h2 class="post-subtitle"><span>in</span> <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
         {{- end }}
+        {{- with $post.GetTerms "tags" }}
         <div class="post-tags">
             <span>tagged with </span>
-            {{- with $post.GetTerms "tags" }}
             {{- range . }}<a href="{{ .RelPermalink }}" class="tag tag--bare">{{ .LinkTitle }}</a>{{- end }}
-            {{- end }}
         </div>
+        {{- end }}
         {{/* <nav class="post-meta" aria-labelledby="article-tags-navigation">
             <div class="post-meta-item post-meta-item--timestamp"><time datetime="{{ $dateMachine }}">{{ $dateHuman }}</time></div>
             <h2 class="post-meta-item post-subtitle">

@@ -9,7 +9,6 @@ description: "Inspired by Sly Flourish, this page is going to be a growing list 
 slug: twelve-duchies-deities
 tags:
   - ose
-  - world-building
 categories:
   - Worldbuilding
 campaigns:

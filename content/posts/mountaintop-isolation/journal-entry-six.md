@@ -5,7 +5,6 @@ summary:
 draft: true
 tags:
   - wretched-and-alone
-  - actual-play
 categories:
   - Actual Plays
 campaigns:

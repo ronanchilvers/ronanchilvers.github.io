@@ -7,8 +7,6 @@ summary: Imagine a place between worlds, between all the plethora of realities
   architects is the Great Library.
 description: "Imagine a place between worlds, between all the plethora of realities and times that might exist in all the known universes."
 draft: false
-tags:
-  - world-building
 categories:
   - The Library Between Worlds
   - Worldbuilding

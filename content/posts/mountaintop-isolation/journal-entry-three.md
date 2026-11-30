@@ -6,7 +6,6 @@ description: "Dammit! The day started so well! Managed to get the fire going and
 draft: false
 tags:
   - wretched-and-alone
-  - actual-play
 categories:
   - Actual Plays
 campaigns:

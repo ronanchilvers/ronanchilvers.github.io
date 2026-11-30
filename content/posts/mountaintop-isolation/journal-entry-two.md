@@ -6,7 +6,6 @@ description: "Man it’s cold!!! I must have fallen asleep last night."
 draft: false
 tags:
   - wretched-and-alone
-  - actual-play
 categories:
   - Actual Plays
 campaigns:

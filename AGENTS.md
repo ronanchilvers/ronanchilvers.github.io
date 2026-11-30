@@ -64,7 +64,7 @@ categories: []
 
 - Permalinks are structured as `/:year/:month/:slug/`
 - Categories map to series (e.g. `Twelve Duchies`)
-- Common tags include `actual-play`, `ose`, `solo-rpg`
+- Common tags include `ose` and `random-tables`
 
 ## Search Metadata and Indexing
 

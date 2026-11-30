@@ -211,11 +211,6 @@ content:
     type: file
     path: "content/categories/the-library-between-worlds/_index.md"
     fields: *term_fields
-  - name: tag-actual-play
-    label: "Tag: Actual Play"
-    type: file
-    path: "content/tags/actual-play/_index.md"
-    fields: *term_fields
   - name: tag-encounters
     label: "Tag: Encounters"
     type: file
@@ -250,11 +245,6 @@ content:
     label: "Tag: Game Systems"
     type: file
     path: "content/tags/systems/_index.md"
-    fields: *term_fields
-  - name: tag-world-building
-    label: "Tag: World Building"
-    type: file
-    path: "content/tags/world-building/_index.md"
     fields: *term_fields
   - name: tag-wretched-and-alone
     label: "Tag: Wretched and Alone"

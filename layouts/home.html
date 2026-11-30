@@ -34,6 +34,17 @@
 </section>
 {{- end }}
 
+{{- with .Site.Taxonomies.campaigns.Alphabetical }}
+<section class="home-section">
+    <h2>Campaigns</h2>
+    <ul>
+        {{- range . }}
+        <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a></li>
+        {{- end }}
+    </ul>
+</section>
+{{- end }}
+
 <section class="home-section">
     <h2>Popular Tags</h2>
     <div class="tags">
