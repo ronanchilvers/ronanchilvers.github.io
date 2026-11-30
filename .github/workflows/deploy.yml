@@ -35,6 +35,9 @@ jobs:
       - name: Build Site
         run: hugo --environment production --minify
 
+      - name: Publish legacy campaign feed copies
+        run: python3 scripts/publish_feed_fallbacks.py public
+
       - name: Check SEO output
         run: python3 scripts/check_seo.py public
 
