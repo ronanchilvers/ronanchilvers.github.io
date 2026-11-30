@@ -26,7 +26,7 @@
 {{- if not $image }}
     {{- if and .IsPage (eq .Type "posts") }}
         {{- $image = partial "components/post-image.html" (dict "page" . "kind" "banner") }}
-    {{- else if and (eq .Kind "term") (eq .Data.Plural "categories") }}
+    {{- else if and (eq .Kind "term") (in (slice "categories" "campaigns") .Data.Plural) }}
         {{- $candidate := printf "/images/%s/banner.png" (.Data.Term | urlize) }}
         {{- if fileExists (printf "static%s" $candidate) }}
             {{- $image = $candidate }}

@@ -6,6 +6,15 @@ main:
   # - name: Twelve Duchies
   #   pageRef: "/categories/twelve-duchies/"
   #   weight: 1
+  - name: Campaigns
+    pageRef: "/campaigns/"
+    weight: 1
+  # - name: "Twelve Duchies"
+  #   pageRef: "/campaigns/twelve-duchies/"
+  #   weight: 2
+  # - name: "Forbidden Lankhmar"
+  #   pageRef: "/campaigns/forbidden-lankhmar/"
+  #   weight: 3
   - name: Categories
     pageRef: "/categories/"
     weight: 2
@@ -15,7 +24,7 @@ main:
   - name: Tags
     pageRef: "/tags/"
     weight: 4
-  - name: About
+  - name: "About"
     pageRef: "about/"
     weight: 5
   # - name: Subscribe

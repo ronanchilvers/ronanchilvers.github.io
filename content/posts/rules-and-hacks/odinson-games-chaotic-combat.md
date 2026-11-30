@@ -5,7 +5,7 @@ title: Odinson Games Chaotic Combat
 summary: Injecting more crazy into combat
 tags:
   - random-tables
-  - rule-hacks
+  - combat
 categories:
   - Rules and Tools
 ---

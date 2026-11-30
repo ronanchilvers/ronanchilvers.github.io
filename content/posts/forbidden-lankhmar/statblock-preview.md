@@ -4,8 +4,6 @@ draft: true
 title: Forbidden Lankhmar Stat Block Preview
 summary: A preview of the stat block shortcode for Forbidden Lands characters, NPCs and monsters.
 slug: forbidden-lankhmar-statblock-preview
-tags:
-  - testing
 categories: []
 ---
 ## Characters

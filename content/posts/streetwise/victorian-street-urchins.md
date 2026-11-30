@@ -5,8 +5,11 @@ title: Victorian Street Urchins
 summary: A Year Zero Engine hack for street urchin adventures in victorian London.
 tags:
   - year-zero-engine
+  - rule-hacks
+  - urban-adventures
 categories:
   - Streetwise
+  - Rules and Tools
 ---
 Recently I was listening to an audiobook called [Baker Street Four], a Sherlock Holmes inspired tale of street urchins solving dastardly crimes in victorian London's smog filled streets. My kids enjoyed it very much and the story did a good job of leading you onwards, invested in the characters and hating the villains.
 

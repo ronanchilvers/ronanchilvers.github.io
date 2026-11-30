@@ -6,9 +6,11 @@ description: "Wow! This place is amazing! It took a while to get here - snow on 
 draft: false
 tags:
   - wretched-and-alone
-  - actual-play
 categories:
-  - Mountaintop Isolation
+  - Actual Plays
+campaigns:
+  - mountaintop-isolation
+campaign_order: 1
 ---
 > [!roll] Mechanics
 > Journal entry one starting the game narrative.

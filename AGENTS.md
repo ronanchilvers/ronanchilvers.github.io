@@ -64,7 +64,7 @@ categories: []
 
 - Permalinks are structured as `/:year/:month/:slug/`
 - Categories map to series (e.g. `Twelve Duchies`)
-- Common tags include `actual-play`, `ose`, `solo-rpg`
+- Common tags include `ose` and `random-tables`
 
 ## Search Metadata and Indexing
 
@@ -83,7 +83,7 @@ categories: []
 Posts use Obsidian-style callout syntax for game mechanics and dice rolls:
 
 ```markdown
-> [!abstract]+ Introduction
+> [!abstract] Introduction
 > Scene metadata here
 
 > [!roll] Questions

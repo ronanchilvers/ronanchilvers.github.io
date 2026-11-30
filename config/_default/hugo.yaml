@@ -3,6 +3,10 @@ languageCode: en-gb
 timeZone: Europe/London
 title: By Lantern Light
 enableRobotsTXT: true
+taxonomies:
+  campaign: campaigns
+  category: categories
+  tag: tags
 frontmatter:
   lastmod:
     - lastmod

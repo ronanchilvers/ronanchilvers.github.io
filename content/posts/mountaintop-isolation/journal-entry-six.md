@@ -5,7 +5,9 @@ summary:
 draft: true
 tags:
   - wretched-and-alone
-  - actual-play
 categories:
-  - Mountaintop Isolation
+  - Actual Plays
+campaigns:
+  - mountaintop-isolation
+campaign_order: 6
 ---

@@ -34,14 +34,40 @@
 </section>
 {{- end }}
 
+{{- $campaigns := slice }}
+{{- range .Site.Taxonomies.campaigns.Alphabetical }}
+    {{- if ne .Page.Params.show_on_homepage true }}
+        {{- continue }}
+    {{- end }}
+    {{- $updated := .Page.Lastmod }}
+    {{- range first 1 .Pages.ByLastmod.Reverse }}
+        {{- if gt .Lastmod $updated }}
+            {{- $updated = .Lastmod }}
+        {{- end }}
+    {{- end }}
+    {{- $campaigns = $campaigns | append (dict "page" .Page "updated" $updated) }}
+{{- end }}
+{{- with sort $campaigns "updated" "desc" }}
+<section class="home-section">
+    <h2>Campaigns</h2>
+    <div class="cards">
+        {{- range . }}
+        {{ partial "components/campaign-card.html" .page }}
+        {{- end }}
+    </div>
+</section>
+{{- end }}
+
+{{- if true }}
 <section class="home-section">
     <h2>Popular Tags</h2>
     <div class="tags">
-    {{- range first 6 .Site.Taxonomies.tags.ByCount }}
+    {{- range first 10 .Site.Taxonomies.tags.ByCount }}
     <a href="{{ .Page.RelPermalink }}" class="tag">{{ .Page.LinkTitle }}</a>
     {{- end }}
     </div>
 </section>
+{{- end }}
 
 <section class="home-section">
     <h2>Recent Posts</h2>
@@ -49,18 +75,17 @@
 {{ range first 8 $posts }}
         {{- $dateMachine := .Date | time.Format "2006-01-02T15:04:05-07:00" }}
         {{- $dateHuman := .Date | time.Format ":date_long" }}
-        {{- $category := false }}
-        {{- with .GetTerms "categories" }}{{ $category = index . 0 }}{{ end }}
+        {{- $term := partial "components/post-term.html" . }}
         <li class="post-list-item">
             <h3>
-										 {{- with $category }}
+										 {{- with $term }}
               <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a> /
               {{- end }}
 									   <a href="{{ .RelPermalink }}">{{ .Title }}</a>
 									 </h3>
             <div class="post-list-meta">
                 <time datetime="{{ $dateMachine }}">{{ $dateHuman }}</time>
-                {{/*- with $category }}
+                {{/*- with $term }}
                 in <span><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></span>
                 {{- end */}}
                 {{- with .GetTerms "tags" }}

@@ -1,0 +1,26 @@
+{{- /* Render a campaign term with its title, thumbnail, and description. */ -}}
+{{- $campaign := . }}
+{{- $thumbnail := resources.Get (printf "images/%s/thumbnail.png" (.Data.Term | urlize)) }}
+<div class="card campaign-card">
+    {{- with $thumbnail }}
+    <a href="{{ $campaign.RelPermalink }}">
+        <figure class="card-image">
+            <picture class="card-image-link">
+                <source srcset="{{ (.Process "webp q85").RelPermalink }}" type="image/webp">
+                <img src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}" loading="lazy" decoding="async">
+            </picture>
+            <span class="card-title">{{ $campaign.LinkTitle }}</span>
+        </figure>
+    </a>
+    {{- end }}
+    <div class="card-content">
+        <div class="card-body">
+            {{- if not $thumbnail }}
+            <a class="card-title" href="{{ $campaign.RelPermalink }}">{{ $campaign.LinkTitle }}</a>
+            {{- end }}
+            {{- with $campaign.Description }}
+            <p>{{ . }}</p>
+            {{- end }}
+        </div>
+    </div>
+</div>

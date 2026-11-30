@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{- /* Split campaign entries into the ordered reading sequence and reference material. */ -}}
+{{- $ordered := partial "components/campaign-reading-order.html" . }}
+{{- $reference := sort (complement $ordered .Pages) "PublishDate" "desc" }}
+<section class="categories">
+    <section class="category">
+        <h1 class="category-title">{{ .Title }}</h1>
+        {{ .Content }}
+        {{- with $ordered }}
+    {{ if false }}
+        {{- with first 1 (where $ordered "Draft" false) }}
+        {{- $start := index . 0 }}
+        <p><strong>Start here:</strong> <a href="{{ $start.RelPermalink }}">{{ $start.Title }}</a></p>
+        {{- end }}
+    {{- end }}
+        <h2>Read in order</h2>
+        <div class="cards">
+        {{- range $ordered }}
+            {{ partial "components/post-card.html" . }}
+        {{- end }}
+        </div>
+        {{- end }}
+        {{- with $reference }}
+        <h2>Lore and reference</h2>
+        <div class="cards">
+        {{- range . }}
+            {{ partial "components/post-card.html" . }}
+        {{- end }}
+        </div>
+        {{- end }}
+    </section>
+</section>
+{{ end }}

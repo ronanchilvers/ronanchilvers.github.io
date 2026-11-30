@@ -5,8 +5,10 @@
 
     {{- $sortedCategories := slice }}
     {{- range .Site.Taxonomies.categories.Alphabetical }}
-        {{- $mostRecent := index (.Pages.ByDate.Reverse) 0 }}
-        {{- $sortedCategories = $sortedCategories | append (dict "term" . "date" $mostRecent.Date) }}
+        {{- if in (slice "actual-plays" "rules-and-tools" "worldbuilding") (.Name | urlize) }}
+            {{- $mostRecent := index (.Pages.ByDate.Reverse) 0 }}
+            {{- $sortedCategories = $sortedCategories | append (dict "term" . "date" $mostRecent.Date) }}
+        {{- end }}
     {{- end }}
 
     {{- range sort $sortedCategories "date" "desc" }}

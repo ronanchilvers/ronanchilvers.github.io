@@ -6,9 +6,11 @@ description: "I’m really hungry. Just been rooting about in the cupboards and 
 draft: false
 tags:
   - wretched-and-alone
-  - actual-play
 categories:
-  - Mountaintop Isolation
+  - Actual Plays
+campaigns:
+  - mountaintop-isolation
+campaign_order: 5
 ---
 > [!roll] Mechanics
 > D6 result: 4

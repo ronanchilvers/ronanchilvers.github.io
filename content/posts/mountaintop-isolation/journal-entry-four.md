@@ -6,9 +6,11 @@ description: "It’s 6:23am and I’m freezing."
 draft: false
 tags:
   - wretched-and-alone
-  - actual-play
 categories:
-  - Mountaintop Isolation
+  - Actual Plays
+campaigns:
+  - mountaintop-isolation
+campaign_order: 4
 ---
 > [!roll] Mechanics
 > D6 result: 2

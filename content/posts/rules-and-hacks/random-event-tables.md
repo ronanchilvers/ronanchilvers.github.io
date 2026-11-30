@@ -10,7 +10,7 @@ description: "I recently started putting together a set of tables that I could u
 slug: random-event-tables
 tags:
   - random-tables
-  - rule-hacks
+  - solo-oracles
 categories:
   - Rules and Tools
 featured: false

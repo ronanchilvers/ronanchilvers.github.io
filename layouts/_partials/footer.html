@@ -6,8 +6,10 @@
     </div>
     <div>
         <h3 class="footer-heading">Top Categories</h3>
-        {{- range first 6 .Site.Taxonomies.categories.ByCount }}
+        {{- range .Site.Taxonomies.categories.ByCount }}
+        {{- if in (slice "actual-plays" "rules-and-tools" "worldbuilding") (.Name | urlize) }}
         <a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a>
+        {{- end }}
         {{- end }}
     </div>
     <div>

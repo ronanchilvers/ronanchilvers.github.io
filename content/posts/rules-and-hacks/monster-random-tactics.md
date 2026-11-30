@@ -10,7 +10,7 @@ description: "Ironsworn and its sci-fi siblings Starforged
   chaos into your adventures."
 tags:
   - random-tables
-  - rule-hacks
+  - combat
 categories:
   - Rules and Tools
 ---
@@ -35,4 +35,4 @@ Happy bashing!
 [Starforged]: https://tomkinpress.com/pages/ironsworn-starforged
 [Sundered Isles]: https://tomkinpress.com/pages/sundered-isles
 [Shadowdark]: https://www.thearcanelibrary.com/pages/shadowdark
-[Twelve Duchies]: /categories/twelve-duchies/
+[Twelve Duchies]: /campaigns/twelve-duchies/

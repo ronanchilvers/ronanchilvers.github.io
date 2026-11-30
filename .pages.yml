@@ -140,6 +140,13 @@ content:
         label: Categories
         type: string
         list: true
+      - name: campaigns
+        label: Campaigns
+        type: string
+        list: true
+      - name: campaign_order
+        label: Reading order (optional)
+        type: number
       - *seo_title
       - *description
       - *seo_image
@@ -152,10 +159,10 @@ content:
         options:
           autoresize: false
           rows: 10
-  - name: category-twelve-duchies
-    label: "Category: Twelve Duchies"
+  - name: campaign-twelve-duchies
+    label: "Campaign: Twelve Duchies"
     type: file
-    path: "content/categories/twelve-duchies/_index.md"
+    path: "content/campaigns/twelve-duchies/_index.md"
     fields: &term_fields
       - name: title
         label: Display title
@@ -169,20 +176,30 @@ content:
       - name: body
         label: Introduction
         type: text
-  - name: category-mountaintop-isolation
-    label: "Category: Mountaintop Isolation"
+  - name: campaign-forbidden-lankhmar
+    label: "Campaign: Forbidden Lankhmar"
     type: file
-    path: "content/categories/mountaintop-isolation/_index.md"
+    path: "content/campaigns/forbidden-lankhmar/_index.md"
     fields: *term_fields
-  - name: category-forbidden-lankhmar
-    label: "Category: Forbidden Lankhmar"
+  - name: campaign-mountaintop-isolation
+    label: "Campaign: Mountaintop Isolation"
     type: file
-    path: "content/categories/forbidden-lankhmar/_index.md"
+    path: "content/campaigns/mountaintop-isolation/_index.md"
     fields: *term_fields
   - name: category-rules-and-tools
     label: "Category: Rules and Tools"
     type: file
     path: "content/categories/rules-and-tools/_index.md"
+    fields: *term_fields
+  - name: category-actual-plays
+    label: "Category: Actual Plays"
+    type: file
+    path: "content/categories/actual-plays/_index.md"
+    fields: *term_fields
+  - name: category-worldbuilding
+    label: "Category: Worldbuilding"
+    type: file
+    path: "content/categories/worldbuilding/_index.md"
     fields: *term_fields
   - name: category-streetwise
     label: "Category: Streetwise"
@@ -194,15 +211,15 @@ content:
     type: file
     path: "content/categories/the-library-between-worlds/_index.md"
     fields: *term_fields
-  - name: tag-actual-play
-    label: "Tag: Actual Play"
+  - name: tag-combat
+    label: "Tag: Combat"
     type: file
-    path: "content/tags/actual-play/_index.md"
+    path: "content/tags/combat/_index.md"
     fields: *term_fields
-  - name: tag-encounters
-    label: "Tag: Encounters"
+  - name: tag-forbidden-lands
+    label: "Tag: Forbidden Lands"
     type: file
-    path: "content/tags/encounters/_index.md"
+    path: "content/tags/forbidden-lands/_index.md"
     fields: *term_fields
   - name: tag-mythic
     label: "Tag: Mythic"
@@ -224,20 +241,20 @@ content:
     type: file
     path: "content/tags/rule-hacks/_index.md"
     fields: *term_fields
+  - name: tag-solo-oracles
+    label: "Tag: Solo Oracles"
+    type: file
+    path: "content/tags/solo-oracles/_index.md"
+    fields: *term_fields
   - name: tag-swade
     label: "Tag: Savage Worlds Adventure Edition"
     type: file
     path: "content/tags/swade/_index.md"
     fields: *term_fields
-  - name: tag-systems
-    label: "Tag: Game Systems"
+  - name: tag-urban-adventures
+    label: "Tag: Urban Adventures"
     type: file
-    path: "content/tags/systems/_index.md"
-    fields: *term_fields
-  - name: tag-world-building
-    label: "Tag: World Building"
-    type: file
-    path: "content/tags/world-building/_index.md"
+    path: "content/tags/urban-adventures/_index.md"
     fields: *term_fields
   - name: tag-wretched-and-alone
     label: "Tag: Wretched and Alone"

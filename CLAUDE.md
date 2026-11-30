@@ -65,7 +65,7 @@ categories: []
 Posts use Obsidian-style callout syntax for game mechanics and dice rolls:
 
 ```markdown
-> [!abstract]+ Introduction
+> [!abstract] Introduction
 > Scene metadata here
 
 > [!roll] Questions

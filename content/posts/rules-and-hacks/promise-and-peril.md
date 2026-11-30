@@ -4,9 +4,6 @@ draft: true
 title: Promise and Peril
 summary: A few months ago, after reading about Daggerheart's Duality Dice mechanic, I became quite excited by the idea of a solo play RPG engine which generated complications as a result of the characters action rolls. 
 slug: promise-and-peril
-tags:
-  - rule-hacks
-  - systems
 categories:
   - Rules and Tools
 ---

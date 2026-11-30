@@ -6,9 +6,11 @@ description: "Dammit! The day started so well! Managed to get the fire going and
 draft: false
 tags:
   - wretched-and-alone
-  - actual-play
 categories:
-  - Mountaintop Isolation
+  - Actual Plays
+campaigns:
+  - mountaintop-isolation
+campaign_order: 3
 ---
 > [!roll] Mechanics
 > D6 result: 5

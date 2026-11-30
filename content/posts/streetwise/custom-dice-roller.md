@@ -4,9 +4,9 @@ title: Streetwise Web Apps
 draft: false
 tags:
   - year-zero-engine
-  - systems
 categories:
   - Streetwise
+  - Rules and Tools
 summary: The Year Zero Engine is very flexible and I like the fact that it uses
   six sided dice, the most common size. However, once you get an attribute and a
   skill going with possibly a modifier or two you can rapidly end up rolling a
