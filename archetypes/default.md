@@ -13,4 +13,7 @@ summary: A brief article summary
 slug: {{ replace .File.ContentBaseName " " "-" | strings.ToLower }}
 tags: []
 categories: []
+campaigns: []
+# Set campaign_order only for numbered episodes and journal entries (0 is valid)
+# campaign_order: 0
 ---

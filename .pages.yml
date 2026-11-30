@@ -140,6 +140,13 @@ content:
         label: Categories
         type: string
         list: true
+      - name: campaigns
+        label: Campaigns
+        type: string
+        list: true
+      - name: campaign_order
+        label: Reading order (optional)
+        type: number
       - *seo_title
       - *description
       - *seo_image
@@ -152,10 +159,10 @@ content:
         options:
           autoresize: false
           rows: 10
-  - name: category-twelve-duchies
-    label: "Category: Twelve Duchies"
+  - name: campaign-twelve-duchies
+    label: "Campaign: Twelve Duchies"
     type: file
-    path: "content/categories/twelve-duchies/_index.md"
+    path: "content/campaigns/twelve-duchies/_index.md"
     fields: &term_fields
       - name: title
         label: Display title
@@ -169,20 +176,30 @@ content:
       - name: body
         label: Introduction
         type: text
-  - name: category-mountaintop-isolation
-    label: "Category: Mountaintop Isolation"
+  - name: campaign-forbidden-lankhmar
+    label: "Campaign: Forbidden Lankhmar"
     type: file
-    path: "content/categories/mountaintop-isolation/_index.md"
+    path: "content/campaigns/forbidden-lankhmar/_index.md"
     fields: *term_fields
-  - name: category-forbidden-lankhmar
-    label: "Category: Forbidden Lankhmar"
+  - name: campaign-mountaintop-isolation
+    label: "Campaign: Mountaintop Isolation"
     type: file
-    path: "content/categories/forbidden-lankhmar/_index.md"
+    path: "content/campaigns/mountaintop-isolation/_index.md"
     fields: *term_fields
   - name: category-rules-and-tools
     label: "Category: Rules and Tools"
     type: file
     path: "content/categories/rules-and-tools/_index.md"
+    fields: *term_fields
+  - name: category-actual-plays
+    label: "Category: Actual Plays"
+    type: file
+    path: "content/categories/actual-plays/_index.md"
+    fields: *term_fields
+  - name: category-worldbuilding
+    label: "Category: Worldbuilding"
+    type: file
+    path: "content/categories/worldbuilding/_index.md"
     fields: *term_fields
   - name: category-streetwise
     label: "Category: Streetwise"

@@ -9,7 +9,9 @@ tags:
   - ose
   - mythic
 categories:
-  - Twelve Duchies
+  - Rules and Tools
+campaigns:
+  - twelve-duchies
 featured: false
 ---
 This page is where I'll keep the adventure lists for the Twelve Duchies campaign. If you've used Mythic or another similar GM emulator, the concept of lists will be familiar to you. I'll be keeping two lists - Threads and Characters - and will use them to decide context as the campaign plays out.

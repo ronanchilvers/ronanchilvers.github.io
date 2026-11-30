@@ -7,5 +7,7 @@ tags:
   - wretched-and-alone
   - actual-play
 categories:
-  - Mountaintop Isolation
+  - Actual Plays
+campaigns:
+  - mountaintop-isolation
 ---

@@ -7,7 +7,9 @@ draft: false
 tags:
   - wretched-and-alone
 categories:
-  - Mountaintop Isolation
+  - Rules and Tools
+campaigns:
+  - mountaintop-isolation
 ---
 One of my favourite radio shows from the dim and distant past was [Nightfall](https://archive.org/details/CBC_NightfallOTR), creepy and disturbing stories of all sorts that used the power of radio and imagination to tell terrifying tales. The series often explored themes of isolation, loneliness and confusion with protagonists unsure what was going on or who they could trust. Characters were plunged into unfamiliar situations where the normal conveniences of life were out of reach. I've always enjoyed these stories as they tell us about a world outside our normal lives where the mysterious becomes tangible. This is a big part of the reason why I enjoy role playing games of all sorts - they give you a chance to live in other worlds, unchained from reality, where anything can happen.
 
