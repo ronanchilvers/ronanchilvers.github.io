@@ -1,14 +1,28 @@
 {{ define "main" }}
 {{ partial "components/title.html" . }}
 <section class="categories">
-    {{ .Content }}
-
+    {{- $sortedCampaigns := slice }}
     {{- range .Site.Taxonomies.campaigns.Alphabetical }}
-    <section class="category">
-        <h2 class="category-title"><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a></h2>
-        {{- with .Page.Description }}
-        <p>{{ . }}</p>
+        {{- if .Pages }}
+            {{- $mostRecent := index (.Pages.ByDate.Reverse) 0 }}
+            {{- $sortedCampaigns = $sortedCampaigns | append (dict "term" . "date" $mostRecent.Date) }}
         {{- end }}
+    {{- end }}
+
+    {{- range sort $sortedCampaigns "date" "desc" }}
+    <section class="category">
+        <h2 class="category-title"><a href="{{ .term.Page.RelPermalink }}">{{ .term.Page.LinkTitle }}</a></h2>
+
+        <div class="cards">
+        {{- range .term.Pages }}
+            {{ partial "components/post-card.html" ( dict
+                "post" .
+                "features" ( dict
+                    "smallCards" true
+                )
+            )}}
+        {{- end }}
+        </div>
     </section>
     {{- end }}
 </section>
